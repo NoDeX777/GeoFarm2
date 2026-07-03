@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class = "container d-flex flex-wrap justify-content-center align-items-center text-center">
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>title</th>
+                <th>Price</th>
+            </tr>
+            {% for product in all_cart_items %}
+            <tr>
+                <td><img src="{{ product.img_url }}" alt="{{ product.title }}" width="100"></td>
+                <td>{{ product.title }}</td>
+                <td>{{ product.price }}</td>
+                <td><a href = "delete/{{ product.id }}">delete product</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+  </div>
+{% endblock %}
